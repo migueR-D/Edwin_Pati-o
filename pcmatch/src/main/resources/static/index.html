@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Componentes — Spring Boot JPA & MySQL</title>
+    <meta name="description" content="CRUD moderno y minimalista de componentes de PC con Spring Data JPA y MySQL.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Top Navigation / Header -->
+        <header class="navbar">
+            <div class="nav-container">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">PC<span class="text-accent">Manager</span></span>
+                        <span class="brand-badge">Spring Boot + JPA + MySQL</span>
+                    </div>
+                </div>
+
+                <div class="nav-status">
+                    <span class="status-dot"></span>
+                    <span class="status-label">MySQL Conectado</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-container">
+            <!-- Header Section with Stats -->
+            <section class="hero-section">
+                <div>
+                    <h1 class="hero-title">Gestión de Componentes</h1>
+                    <p class="hero-subtitle">Módulo CRUD minimalista de hardware con persistencia en MySQL (5 campos).</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-pill">
+                        <i class="fa-solid fa-boxes-stacked text-accent"></i>
+                        <span id="component-count-badge">0 Componentes</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid: Form & Table -->
+            <div class="content-grid">
+                <!-- Left: Form Card (5 fields) -->
+                <div class="card form-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-plus" id="form-icon"></i>
+                        </div>
+                        <div>
+                            <h2 class="card-title" id="form-title">Agregar Componente</h2>
+                            <p class="card-subtitle" id="form-subtitle">Completa los 5 campos requeridos</p>
+                        </div>
+                    </div>
+
+                    <form id="component-form">
+                        <input type="hidden" id="comp-id">
+
+                        <!-- Campo 1: Nombre -->
+                        <div class="input-group">
+                            <label for="comp-nombre">1. Nombre del Componente</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-tag"></i>
+                                <input type="text" id="comp-nombre" class="form-control" placeholder="Ej: AMD Ryzen 7 7800X3D" required autocomplete="off">
+                            </div>
+                        </div>
+
+                        <!-- Campo 2: Categoría -->
+                        <div class="input-group">
+                            <label for="comp-categoria">2. Categoría</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <select id="comp-categoria" class="form-control" required>
+                                    <option value="" disabled selected>Selecciona una categoría</option>
+                                    <option value="Procesador">Procesador (CPU)</option>
+                                    <option value="Tarjeta Gráfica">Tarjeta Gráfica (GPU)</option>
+                                    <option value="Memoria RAM">Memoria RAM</option>
+                                    <option value="Placa Base">Placa Base (Motherboard)</option>
+                                    <option value="Almacenamiento">Almacenamiento (SSD/HDD)</option>
+                                    <option value="Fuente de Poder">Fuente de Poder (PSU)</option>
+                                    <option value="Gabinete">Gabinete (Chasis)</option>
+                                    <option value="Refrigeración">Refrigeración</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Campo 3: Marca -->
+                        <div class="input-group">
+                            <label for="comp-marca">3. Marca</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-industry"></i>
+                                <input type="text" id="comp-marca" class="form-control" placeholder="Ej: AMD, Intel, NVIDIA, Corsair" required autocomplete="off">
+                            </div>
+                        </div>
+
+                        <!-- Fila 2 columnas para Precio y Stock -->
+                        <div class="form-row">
+                            <!-- Campo 4: Precio -->
+                            <div class="input-group">
+                                <label for="comp-precio">4. Precio ($ USD)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                    <input type="number" id="comp-precio" class="form-control" placeholder="399.99" step="0.01" min="0.01" required autocomplete="off">
+                                </div>
+                            </div>
+
+                            <!-- Campo 5: Stock -->
+                            <div class="input-group">
+                                <label for="comp-stock">5. Stock (Unidades)</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-cubes"></i>
+                                    <input type="number" id="comp-stock" class="form-control" placeholder="10" min="0" required autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="btn-cancel" style="display: none;">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="btn-submit">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span id="btn-submit-text">Guardar Componente</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Components List Card -->
+                <div class="card list-card">
+                    <div class="card-header list-header">
+                        <div class="header-left">
+                            <h2 class="card-title">Inventario de Componentes</h2>
+                            <p class="card-subtitle">Registros almacenados en la tabla <code>componentes</code></p>
+                        </div>
+                        <div class="header-right">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="search-input" placeholder="Buscar por nombre, marca o categoría...">
+                            </div>
+                            <button class="btn-icon" id="btn-refresh" title="Recargar lista">
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table Container -->
+                    <div class="table-responsive">
+                        <table class="minimal-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">ID</th>
+                                    <th>Componente</th>
+                                    <th>Categoría</th>
+                                    <th>Marca</th>
+                                    <th>Precio</th>
+                                    <th style="width: 90px; text-align: center;">Stock</th>
+                                    <th style="width: 110px; text-align: right;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="components-table-body">
+                                <!-- Populated dynamically by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Desarrollado con <strong>Spring Boot 3</strong>, <strong>Spring Data JPA</strong> y <strong>MySQL</strong></p>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JavaScript Application -->
+    <script src="js/app.js"></script>
+</body>
+</html>
